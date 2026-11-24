@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.py[cod]
+*.class
+*.db
+*.db-journal
+data/*.csv
+.env
+.vscode/
+.idea/
+*.log
