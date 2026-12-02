@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-02 17:00 UTC",
+  "data_range": [
+    "2010-12-01 08:26:00",
+    "2011-12-09 12:50:00"
+  ],
+  "kpis": {
+    "net_sales": 8887208.89,
+    "orders": 18536,
+    "units_sold": 5165886,
+    "return_lines": 8872,
+    "fact_rows": 401604,
+    "customers": 4372,
+    "products": 3684,
+    "dates": 305
+  },
+  "monthly": [
+    {
+      "month": "2010-12",
+      "net_sales": 570422.73
+    },
+    {
+      "month": "2011-01",
+      "net_sales": 568101.31
+    },
+    {
+      "month": "2011-02",
+      "net_sales": 446084.92
+    },
+    {
+      "month": "2011-03",
+      "net_sales": 594081.76
+    },
+    {
+      "month": "2011-04",
+      "net_sales": 468374.33
+    },
+    {
+      "month": "2011-05",
+      "net_sales": 677355.15
+    },
+    {
+      "month": "2011-06",
+      "net_sales": 660046.05
+    },
+    {
+      "month": "2011-07",
+      "net_sales": 598962.9
+    },
+    {
+      "month": "2011-08",
+      "net_sales": 644051.04
+    },
+    {
+      "month": "2011-09",
+      "net_sales": 950690.2
+    },
+    {
+      "month": "2011-10",
+      "net_sales": 1035642.45
+    },
+    {
+      "month": "2011-11",
+      "net_sales": 1156205.61
+    },
+    {
+      "month": "2011-12",
+      "net_sales": 517190.44
+    }
+  ],
+  "countries": [
+    {
+      "country": "United Kingdom",
+      "net_sales": 7285024.64,
+      "orders": 16649
+    },
+    {
+      "country": "Netherlands",
+      "net_sales": 285446.34,
+      "orders": 95
+    },
+    {
+      "country": "EIRE",
+      "net_sales": 265262.46,
+      "orders": 260
+    },
+    {
+      "country": "Germany",
+      "net_sales": 228678.4,
+      "orders": 457
+    },
+    {
+      "country": "France",
+      "net_sales": 208934.31,
+      "orders": 389
+    },
+    {
+      "country": "Australia",
+      "net_sales": 139843.95,
+      "orders": 60
+    },
+    {
+      "country": "Spain",
+      "net_sales": 60354.3,
+      "orders": 85
+    },
+    {
+      "country": "Switzerland",
+      "net_sales": 56419.29,
+      "orders": 52
+    },
+    {
+      "country": "Belgium",
+      "net_sales": 41551.26,
+      "orders": 98
+    },
+    {
+      "country": "Sweden",
+      "net_sales": 38367.83,
+      "orders": 36
+    }
+  ],
+  "products": [
+    {
+      "name": "PAPER CRAFT , LITTLE BIRDIE",
+      "units": 80995,
+      "net_sales": 168469.6
+    },
+    {
+      "name": "MEDIUM CERAMIC TOP STORAGE JAR",
+      "units": 77916,
+      "net_sales": 81416.73
+    },
+    {
+      "name": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+      "units": 54319,
+      "net_sales": 13558.41
+    },
+    {
+      "name": "SMALL POPCORN HOLDER",
+      "units": 49160,
+      "net_sales": 37206.88
+    },
+    {
+      "name": "JUMBO BAG RED RETROSPOT",
+      "units": 46078,
+      "net_sales": 85040.54
+    },
+    {
+      "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "units": 36763,
+      "net_sales": 100547.45
+    },
+    {
+      "name": "ASSORTED COLOUR BIRD ORNAMENT",
+      "units": 35263,
+      "net_sales": 56413.03
+    },
+    {
+      "name": "PACK OF 72 RETROSPOT CAKE CASES",
+      "units": 33670,
+      "net_sales": 16381.88
+    },
+    {
+      "name": "RABBIT NIGHT LIGHT",
+      "units": 27153,
+      "net_sales": 51251.24
+    },
+    {
+      "name": "MINI PAINT SET VINTAGE",
+      "units": 26076,
+      "net_sales": 16039.24
+    }
+  ]
+}
