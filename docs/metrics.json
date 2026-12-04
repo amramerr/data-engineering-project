@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 15:58 UTC",
+  "generated_at": "2026-12-04 16:17 UTC",
   "data_range": [
     "2010-12-01 08:26:00",
     "2011-12-09 12:50:00"
@@ -16,7 +16,7 @@
     "products": 3676,
     "dates": 305
   },
-  "definitions": "gross_sales = value of sale lines; returns_value = value of return lines (negative); net_sales = gross_sales + returns_value",
+  "definitions": "gross_sales = value of sale lines; returns_value = value of return lines (negative); net_sales = gross_sales + returns_value; products are ranked by net units (sales minus returns)",
   "monthly": [
     {
       "month": "2010-12",
@@ -138,54 +138,54 @@
   ],
   "products": [
     {
-      "name": "PAPER CRAFT , LITTLE BIRDIE",
-      "units": 80995,
-      "gross_sales": 168469.6
-    },
-    {
-      "name": "MEDIUM CERAMIC TOP STORAGE JAR",
-      "units": 77916,
-      "gross_sales": 81416.73
-    },
-    {
       "name": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
-      "units": 54319,
-      "gross_sales": 13558.41
+      "units": 53119,
+      "net_sales": 13304.49
     },
     {
       "name": "SMALL POPCORN HOLDER",
-      "units": 49160,
-      "gross_sales": 37206.88
+      "units": 48689,
+      "net_sales": 36840.33
     },
     {
       "name": "JUMBO BAG RED RETROSPOT",
-      "units": 46078,
-      "gross_sales": 85040.54
-    },
-    {
-      "name": "WHITE HANGING HEART T-LIGHT HOLDER",
-      "units": 36763,
-      "gross_sales": 100547.45
+      "units": 44963,
+      "net_sales": 83056.52
     },
     {
       "name": "ASSORTED COLOUR BIRD ORNAMENT",
-      "units": 35263,
-      "gross_sales": 56413.03
+      "units": 35215,
+      "net_sales": 56331.91
+    },
+    {
+      "name": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "units": 34185,
+      "net_sales": 93923.15
     },
     {
       "name": "PACK OF 72 RETROSPOT CAKE CASES",
-      "units": 33670,
-      "gross_sales": 16381.88
+      "units": 33386,
+      "net_sales": 16235.3
     },
     {
       "name": "RABBIT NIGHT LIGHT",
-      "units": 27153,
-      "gross_sales": 51251.24
+      "units": 27045,
+      "net_sales": 51042.84
     },
     {
       "name": "MINI PAINT SET VINTAGE",
-      "units": 26076,
-      "gross_sales": 16039.24
+      "units": 25880,
+      "net_sales": 15911.84
+    },
+    {
+      "name": "PACK OF 12 LONDON TISSUES",
+      "units": 25305,
+      "net_sales": 7253.61
+    },
+    {
+      "name": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "units": 24129,
+      "net_sales": 11555.45
     }
   ]
 }

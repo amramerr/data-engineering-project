@@ -1,19 +1,28 @@
+"""Run every query in sql/analytics_queries.sql and print the results.
+Usage (from the project root):  python etl/run_analytics.py
+Set DB_PATH to use another database file."""
+import os
 import sqlite3
+
 import pandas as pd
 
-db_path = "sql/ecommerce.db"
-queries_path = "sql/analytics_queries.sql"
+DB_PATH = os.environ.get("DB_PATH", "sql/ecommerce.db")
+QUERIES_PATH = "sql/analytics_queries.sql"
 
-conn = sqlite3.connect(db_path)
 
-with open(queries_path, "r", encoding="utf-8") as f:
-    raw_sql = f.read()
+def main():
+    with open(QUERIES_PATH, "r", encoding="utf-8") as f:
+        raw_sql = f.read()
+    queries = [q.strip() for q in raw_sql.split(";") if q.strip()]
 
-queries = [q.strip() for q in raw_sql.split(";") if q.strip()]
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        for idx, query in enumerate(queries, start=1):
+            print(f"\n--- Query {idx} ---")
+            print(pd.read_sql_query(query, conn).to_string(index=False))
+    finally:
+        conn.close()
 
-for idx, query in enumerate(queries, start=1):
-    print(f"\n--- Query {idx} ---")
-    result_df = pd.read_sql_query(query, conn)
-    print(result_df.to_string(index=False))
 
-conn.close()
+if __name__ == "__main__":
+    main()

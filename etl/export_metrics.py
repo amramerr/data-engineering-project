@@ -26,7 +26,7 @@ def main():
             "products": q("SELECT COUNT(*) FROM dim_products")[0][0],
             "dates": q("SELECT COUNT(*) FROM dim_date")[0][0],
         },
-        "definitions": "gross_sales = value of sale lines; returns_value = value of return lines (negative); net_sales = gross_sales + returns_value",
+        "definitions": "gross_sales = value of sale lines; returns_value = value of return lines (negative); net_sales = gross_sales + returns_value; products are ranked by net units (sales minus returns)",
         "monthly": [{"month": r[0], "gross_sales": round(r[1], 2), "net_sales": round(r[2], 2)} for r in q(
             "SELECT d.year || '-' || substr('0' || d.month, -2), "
             "SUM(CASE WHEN f.is_return = 0 THEN f.LineTotal ELSE 0 END), SUM(f.LineTotal) FROM fact_sales f "
@@ -34,9 +34,9 @@ def main():
         "countries": [{"country": r[0], "net_sales": round(r[1], 2), "orders": r[2]} for r in q(
             "SELECT c.Country, SUM(f.LineTotal), COUNT(DISTINCT CASE WHEN f.is_return = 0 THEN f.InvoiceNo END) FROM fact_sales f "
             "JOIN dim_customers c USING(CustomerID) GROUP BY 1 ORDER BY 2 DESC LIMIT 10")],
-        "products": [{"name": (r[0] or "").strip(), "units": r[1], "gross_sales": round(r[2], 2)} for r in q(
+        "products": [{"name": (r[0] or "").strip(), "units": r[1], "net_sales": round(r[2], 2)} for r in q(
             "SELECT p.Description, SUM(f.Quantity), SUM(f.LineTotal) FROM fact_sales f "
-            "JOIN dim_products p USING(StockCode) WHERE f.is_return = 0 GROUP BY p.StockCode ORDER BY 2 DESC LIMIT 10")],
+            "JOIN dim_products p USING(StockCode) GROUP BY p.StockCode ORDER BY 2 DESC LIMIT 10")],
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

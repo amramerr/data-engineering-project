@@ -148,3 +148,15 @@ def test_quality_checks_catch_a_duplicate(warehouse):
     c.close()
     failed = [n for n, ok, _ in quality_checks.run_checks(db) if not ok]
     assert any("duplicate" in n for n in failed)
+
+
+def test_top_products_rank_by_net_units(warehouse):
+    """A product that was sold and fully returned (22752: +1, -1) nets to 0 and must rank last."""
+    db, _ = warehouse
+    sql = open(os.path.join(ROOT, "sql", "analytics_queries.sql"), encoding="utf-8").read()
+    query = [q for q in sql.split(";") if "net_units_sold" in q][0]
+    c = sqlite3.connect(db)
+    rows = c.execute(query).fetchall()
+    c.close()
+    assert [r[0] for r in rows] == ["85123A", "71053", "22752"]
+    assert rows[-1][2] == 0

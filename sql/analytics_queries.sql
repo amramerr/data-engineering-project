@@ -33,15 +33,15 @@ JOIN dim_date d ON f.date_id = d.date_id
 GROUP BY d.year, d.month, d.month_name
 ORDER BY d.year, d.month;
 
--- 4. Top 10 best-selling products by units sold (sale lines only)
+-- 4. Top 10 products by net units sold (sales minus returns).
+-- Net units, not gross units: a large order that was cancelled the next minute nets to zero and must not rank.
 SELECT
     p.StockCode,
     p.Description,
-    SUM(f.Quantity) AS units_sold,
-    ROUND(SUM(f.LineTotal), 2) AS gross_sales
+    SUM(f.Quantity) AS net_units_sold,
+    ROUND(SUM(f.LineTotal), 2) AS net_sales
 FROM fact_sales f
 JOIN dim_products p ON f.StockCode = p.StockCode
-WHERE f.is_return = 0
 GROUP BY p.StockCode, p.Description
-ORDER BY units_sold DESC
+ORDER BY net_units_sold DESC
 LIMIT 10;
