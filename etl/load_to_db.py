@@ -1,28 +1,65 @@
+"""Initial (full) load of the star schema into SQLite.
+
+Safe to run on every DAG run: if the warehouse is already loaded it does nothing, so rows added by
+incremental_load.py are never erased. To rebuild from scratch use:  python etl/load_to_db.py --full
+"""
+import os
 import sqlite3
+import sys
+
 import pandas as pd
 
-db_path = "sql/ecommerce.db"
-schema_path = "sql/schema.sql"
+TABLES = ["dim_customers", "dim_products", "dim_date", "fact_sales"]
+FACT_COLS = ["InvoiceNo", "date_id", "InvoiceDate", "CustomerID", "StockCode",
+             "Quantity", "UnitPrice", "LineTotal", "is_return"]
 
-conn = sqlite3.connect(db_path)
 
-with open(schema_path, "r", encoding="utf-8") as f:
-    conn.executescript(f.read())
+def is_loaded(db_path):
+    if not os.path.exists(db_path):
+        return False
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.execute("SELECT COUNT(*) FROM etl_state")  # missing in the old schema -> rebuild once
+        return conn.execute("SELECT COUNT(*) FROM fact_sales").fetchone()[0] > 0
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
 
-tables = {
-    "dim_customers": "data/dim_customers.csv",
-    "dim_products": "data/dim_products.csv",
-    "dim_date": "data/dim_date.csv",
-    "fact_sales": "data/fact_sales.csv",
-}
 
-for table_name, csv_path in tables.items():
-    df = pd.read_csv(csv_path)
-    if table_name == "fact_sales" and "is_return" in df.columns:
-        df["is_return"] = df["is_return"].astype(int)
-    df.to_sql(table_name, conn, if_exists="replace", index=False)
-    count = conn.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
-    print(f"Loaded {table_name}: {count} rows")
+def load(db_path, schema_path, data_dir, full=False):
+    if is_loaded(db_path) and not full:
+        print("Warehouse already loaded, skipping initial load (use --full to rebuild).")
+        return False
 
-conn.close()
-print("Database ready at:", db_path)
+    conn = sqlite3.connect(db_path)
+    conn.execute("PRAGMA foreign_keys = OFF")
+    for t in ["etl_state"] + TABLES[::-1]:
+        conn.execute(f"DROP TABLE IF EXISTS {t}")
+    with open(schema_path, "r", encoding="utf-8") as f:
+        conn.executescript(f.read())
+    conn.execute("PRAGMA foreign_keys = ON")
+
+    for table in TABLES:
+        df = pd.read_csv(os.path.join(data_dir, f"{table}.csv"))
+        if table == "dim_date":
+            df["full_date"] = df["full_date"].astype(str).str[:10]
+        if table == "fact_sales":
+            df["is_return"] = df["is_return"].astype(int)
+            df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"]).dt.strftime("%Y-%m-%d %H:%M:%S")
+            df = df[FACT_COLS]
+        df.to_sql(table, conn, if_exists="append", index=False)  # tables already exist with keys
+        count = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+        print(f"Loaded {table}: {count} rows")
+
+    max_dt = conn.execute("SELECT MAX(InvoiceDate) FROM fact_sales").fetchone()[0]
+    conn.execute("INSERT OR REPLACE INTO etl_state(key, value) VALUES ('last_invoice_date', ?)", (max_dt,))
+    conn.commit()
+    conn.close()
+    print("Watermark set to:", max_dt)
+    return True
+
+
+if __name__ == "__main__":
+    load("sql/ecommerce.db", "sql/schema.sql", "data", full="--full" in sys.argv)
+    print("Database ready at: sql/ecommerce.db")

@@ -1,175 +1,191 @@
 {
-  "generated_at": "2026-12-02 17:00 UTC",
+  "generated_at": "2026-12-04 15:58 UTC",
   "data_range": [
     "2010-12-01 08:26:00",
     "2011-12-09 12:50:00"
   ],
   "kpis": {
-    "net_sales": 8887208.89,
-    "orders": 18536,
-    "units_sold": 5165886,
-    "return_lines": 8872,
-    "fact_rows": 401604,
-    "customers": 4372,
-    "products": 3684,
+    "gross_sales": 8736675.79,
+    "returns_value": -471750.71,
+    "net_sales": 8264925.08,
+    "orders": 18405,
+    "units_sold": 5155358,
+    "return_lines": 8506,
+    "fact_rows": 399687,
+    "customers": 4363,
+    "products": 3676,
     "dates": 305
   },
+  "definitions": "gross_sales = value of sale lines; returns_value = value of return lines (negative); net_sales = gross_sales + returns_value",
   "monthly": [
     {
       "month": "2010-12",
-      "net_sales": 570422.73
+      "gross_sales": 565199.56,
+      "net_sales": 547893.92
     },
     {
       "month": "2011-01",
-      "net_sales": 568101.31
+      "gross_sales": 562682.91,
+      "net_sales": 471430.34
     },
     {
       "month": "2011-02",
-      "net_sales": 446084.92
+      "gross_sales": 442293.59,
+      "net_sales": 434018.17
     },
     {
       "month": "2011-03",
-      "net_sales": 594081.76
+      "gross_sales": 583143.85,
+      "net_sales": 573138.05
     },
     {
       "month": "2011-04",
-      "net_sales": 468374.33
+      "gross_sales": 454440.88,
+      "net_sales": 421127.77
     },
     {
       "month": "2011-05",
-      "net_sales": 677355.15
+      "gross_sales": 659227.64,
+      "net_sales": 650299.39
     },
     {
       "month": "2011-06",
-      "net_sales": 660046.05
+      "gross_sales": 653264.92,
+      "net_sales": 640629.21
     },
     {
       "month": "2011-07",
-      "net_sales": 598962.9
+      "gross_sales": 591603.79,
+      "net_sales": 580214.73
     },
     {
       "month": "2011-08",
-      "net_sales": 644051.04
+      "gross_sales": 635514.38,
+      "net_sales": 612605.13
     },
     {
       "month": "2011-09",
-      "net_sales": 950690.2
+      "gross_sales": 938752.63,
+      "net_sales": 921808.74
     },
     {
       "month": "2011-10",
-      "net_sales": 1035642.45
+      "gross_sales": 1002326.56,
+      "net_sales": 961042.49
     },
     {
       "month": "2011-11",
-      "net_sales": 1156205.61
+      "gross_sales": 1135997.0,
+      "net_sales": 1112565.12
     },
     {
       "month": "2011-12",
-      "net_sales": 517190.44
+      "gross_sales": 512228.08,
+      "net_sales": 338152.02
     }
   ],
   "countries": [
     {
       "country": "United Kingdom",
-      "net_sales": 7285024.64,
-      "orders": 16649
+      "net_sales": 6801993.73,
+      "orders": 16581
     },
     {
       "country": "Netherlands",
-      "net_sales": 285446.34,
-      "orders": 95
+      "net_sales": 283479.54,
+      "orders": 94
     },
     {
       "country": "EIRE",
-      "net_sales": 265262.46,
-      "orders": 260
+      "net_sales": 246732.47,
+      "orders": 256
     },
     {
       "country": "Germany",
-      "net_sales": 228678.4,
-      "orders": 457
+      "net_sales": 200619.66,
+      "orders": 443
     },
     {
       "country": "France",
-      "net_sales": 208934.31,
-      "orders": 389
+      "net_sales": 181385.54,
+      "orders": 379
     },
     {
       "country": "Australia",
-      "net_sales": 139843.95,
-      "orders": 60
-    },
-    {
-      "country": "Spain",
-      "net_sales": 60354.3,
-      "orders": 85
+      "net_sales": 138087.64,
+      "orders": 59
     },
     {
       "country": "Switzerland",
-      "net_sales": 56419.29,
-      "orders": 52
+      "net_sales": 51758.39,
+      "orders": 48
+    },
+    {
+      "country": "Spain",
+      "net_sales": 50738.39,
+      "orders": 83
     },
     {
       "country": "Belgium",
-      "net_sales": 41551.26,
+      "net_sales": 36876.88,
       "orders": 98
     },
     {
-      "country": "Sweden",
-      "net_sales": 38367.83,
-      "orders": 36
+      "country": "Japan",
+      "net_sales": 35419.79,
+      "orders": 19
     }
   ],
   "products": [
     {
       "name": "PAPER CRAFT , LITTLE BIRDIE",
       "units": 80995,
-      "net_sales": 168469.6
+      "gross_sales": 168469.6
     },
     {
       "name": "MEDIUM CERAMIC TOP STORAGE JAR",
       "units": 77916,
-      "net_sales": 81416.73
+      "gross_sales": 81416.73
     },
     {
       "name": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
       "units": 54319,
-      "net_sales": 13558.41
+      "gross_sales": 13558.41
     },
     {
       "name": "SMALL POPCORN HOLDER",
       "units": 49160,
-      "net_sales": 37206.88
+      "gross_sales": 37206.88
     },
     {
       "name": "JUMBO BAG RED RETROSPOT",
       "units": 46078,
-      "net_sales": 85040.54
+      "gross_sales": 85040.54
     },
     {
       "name": "WHITE HANGING HEART T-LIGHT HOLDER",
       "units": 36763,
-      "net_sales": 100547.45
+      "gross_sales": 100547.45
     },
     {
       "name": "ASSORTED COLOUR BIRD ORNAMENT",
       "units": 35263,
-      "net_sales": 56413.03
+      "gross_sales": 56413.03
     },
     {
       "name": "PACK OF 72 RETROSPOT CAKE CASES",
       "units": 33670,
-      "net_sales": 16381.88
+      "gross_sales": 16381.88
     },
     {
       "name": "RABBIT NIGHT LIGHT",
       "units": 27153,
-      "net_sales": 51251.24
+      "gross_sales": 51251.24
     },
     {
       "name": "MINI PAINT SET VINTAGE",
       "units": 26076,
-      "net_sales": 16039.24
+      "gross_sales": 16039.24
     }
   ]
 }

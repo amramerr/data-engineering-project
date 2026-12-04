@@ -7,7 +7,7 @@ PROJECT_DIR = "/opt/airflow/project"
 default_args = {
     "owner": "amr",
     "depends_on_past": False,
-    "retries": 1,
+    "retries": 1,  # safe: incremental_load is idempotent (UNIQUE key + transactional watermark)
     "retry_delay": timedelta(minutes=2),
 }
 
@@ -41,9 +41,20 @@ with DAG(
         bash_command=f'cd "{PROJECT_DIR}" && python etl/incremental_load.py',
     )
 
+    quality_task = BashOperator(
+        task_id="quality_checks",
+        bash_command=f'cd "{PROJECT_DIR}" && python etl/quality_checks.py',
+    )
+
     analytics_task = BashOperator(
         task_id="run_analytics_queries",
         bash_command=f'cd "{PROJECT_DIR}" && python etl/run_analytics.py',
     )
 
-    transform_task >> star_schema_task >> load_db_task >> incremental_task >> analytics_task
+    export_task = BashOperator(
+        task_id="export_metrics",
+        bash_command=f'cd "{PROJECT_DIR}" && python etl/export_metrics.py',
+    )
+
+    # load_to_sqlite only loads when the warehouse is empty, so it never erases incremental rows
+    transform_task >> star_schema_task >> load_db_task >> incremental_task >> quality_task >> analytics_task >> export_task
